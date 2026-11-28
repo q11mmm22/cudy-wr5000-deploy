@@ -1,0 +1,36 @@
+{
+  "project_release": "snapshot-v0.2",
+  "image_sha256": "e2565ffe48b8054bbe7d4870dbe7c138ee40d1e661f63419f668d881ac9d128e",
+  "offline_validation": "passed; see OFFLINE_REVIEW.json",
+  "hardware_validation": {
+    "evidence_type": "owner console output and explicit confirmations in project conversation",
+    "units": 1,
+    "reported_pass": [
+      "boot",
+      "LuCI",
+      "WAN firmware and specific PHY driver",
+      "WAN DHCP behind upstream router",
+      "router ICMP and DNS",
+      "2.4 GHz and 5 GHz Wi-Fi client internet",
+      "software reboot with settings retained",
+      "same-image v0.2 LuCI sysupgrade with settings retained",
+      "reset through LuCI"
+    ],
+    "not_established": [
+      "first install with owrt_data absent",
+      "other units/revisions",
+      "MLO",
+      "WPA3",
+      "160 MHz",
+      "mesh",
+      "throughput",
+      "hardware offload",
+      "long-term stability",
+      "cold boot",
+      "physical reset button",
+      "direct ISP PPPoE/VLAN"
+    ]
+  },
+  "automated_report_note": "hardware_tested=false in WR5000_BUILD_VERIFICATION.json means that script performs offline checks only; owner hardware evidence is recorded here and in TEST_STATUS.md",
+  "publication_status": "reviewed assets; final forum URLs and repository ownership are not yet supplied"
+}

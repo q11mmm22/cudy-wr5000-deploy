@@ -1,0 +1,43 @@
+{
+  "image_sha256": "e2565ffe48b8054bbe7d4870dbe7c138ee40d1e661f63419f668d881ac9d128e",
+  "image_bytes": 12022043,
+  "metadata": {
+    "metadata_version": "1.1",
+    "compat_version": "1.0",
+    "supported_devices": [
+      "cudy,wr5000-v1",
+      "cudy,wr5000"
+    ],
+    "version": {
+      "dist": "OpenWrt",
+      "version": "SNAPSHOT",
+      "revision": "r38602-5fb8f35f60",
+      "target": "mediatek/filogic",
+      "board": "cudy_wr5000-v1"
+    }
+  },
+  "fit_hashes_verified": 4,
+  "kernel_bytes": 4665564,
+  "kernel_sha256": "c7a7adca8d142693f9b52138f6a568f06ffd08ef29d110acb08430803d1d9808",
+  "rootfs_bytes": 7351296,
+  "rootfs_sha256": "c769c6c6c4b124be89b59e1a53e6b7dc944479c6afbf28cea66fbdeacdc0f056",
+  "wan_phy_confirmed": "AArch64 module, driver string absent from built-in kernel",
+  "handler_matches_source": true,
+  "overlay_hook_matches_source": true,
+  "factoryreset_selects_overlay": true,
+  "root_password_is_default_unset_or_locked": true,
+  "no_host_private_keys_in_image": true,
+  "scope": "Independent offline inspection of supplied v0.2; hardware tests are separately owner-reported",
+  "release_archive_input_sha256": "db806331a5b020feafcb0a6868789c0fa535abde8b7f92020de66ee8cf519dc0",
+  "original_manifest_entries_checked": 115,
+  "original_manifest_all_match": true,
+  "source_diff_applies_to_locked_core_without_fuzz": true,
+  "source_overlay_matches_actual_tree": true,
+  "public_apk_key_matches_key_in_firmware": true,
+  "wan_module_autoload_file": "/etc/modules.d/18-phy-mediatek-2p5g",
+  "private_key_scan": {
+    "scope": "archive names, selected source/text files and firmware host key paths",
+    "pem_or_openssh_private_key_blocks_found": false
+  },
+  "review_date": "2026-11-29"
+}

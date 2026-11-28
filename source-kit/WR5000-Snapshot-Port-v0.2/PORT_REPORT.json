@@ -1,0 +1,111 @@
+{
+  "status": "SOURCE FIX; v0.1 boots with confirmed WAN firmware timeout; v0.2 rebuild/hardware test pending",
+  "base_commit": "5fb8f35f600bd62eae98e20783343972ecfd96ed",
+  "linux": "6.18.64",
+  "uploaded_sources_sha256_verified": true,
+  "board_patch_applied_to_pinned_core": true,
+  "kernel_patch_application": {
+    "tested": true,
+    "scope": "affected Linux files after relevant upstream generic/MediaTek patches; full kernel prepare not run"
+  },
+  "fstools_patch_applied_to_pinned_source": true,
+  "v152_upgrade_algorithm_unchanged_except_function_names": true,
+  "platform_dispatch_test": true,
+  "dtc": {
+    "compiled": true,
+    "dtb_bytes": 25125,
+    "tool_version": "1.6.1",
+    "warnings": [
+      "analysis/snapshot-port-20261128/wr5000.dts.pp:8.24-13.4: Warning (unit_address_vs_reg): /oscillator@0: node has a unit name, but no reg or ranges property",
+      "analysis/snapshot-port-20261128/wr5000.dts.pp:553.23-556.5: Warning (unit_address_vs_reg): /soc/trng@1020f000: node has a unit name, but no reg or ranges property",
+      "  also defined at analysis/snapshot-port-20261128/wr5000.dts.pp:1031.7-1033.3",
+      "analysis/snapshot-port-20261128/wr5000.dts.pp:698.29-729.5: Warning (unit_address_vs_reg): /soc/usb-phy@11c50000: node has a unit name, but no reg or ranges property",
+      "analysis/snapshot-port-20261128/wr5000.dts.pp:1018.9-1020.4: Warning (unit_address_vs_reg): /memory: node has a reg or ranges property, but no unit name",
+      "  also defined at analysis/snapshot-port-20261128/wr5000.dts.pp:1376.12-1379.3",
+      "analysis/snapshot-port-20261128/wr5000.dts.pp:553.23-556.5: Warning (simple_bus_reg): /soc/trng@1020f000: missing or empty reg/ranges property",
+      "  also defined at analysis/snapshot-port-20261128/wr5000.dts.pp:1031.7-1033.3",
+      "analysis/snapshot-port-20261128/wr5000.dts.pp:698.29-729.5: Warning (simple_bus_reg): /soc/usb-phy@11c50000: missing or empty reg/ranges property",
+      "analysis/snapshot-port-20261128/wr5000.dts.pp:179.27-196.5: Warning (avoid_unnecessary_addr_size): /soc_clksys/syscon@15000000: unnecessary #address-cells/#size-cells without \"ranges\" or child \"reg\" property",
+      "analysis/snapshot-port-20261128/wr5000.dts.pp:301.37-312.5: Warning (interrupt_provider): /soc/interrupt-controller@c000000: Missing #address-cells in interrupt provider",
+      "analysis/snapshot-port-20261128/wr5000.dts.pp:327.25-547.5: Warning (interrupt_provider): /soc/pinctrl@1001f000: Missing #address-cells in interrupt provider"
+    ],
+    "schema_validation": false,
+    "boot_test": false
+  },
+  "firstboot_fixture_tests": {
+    "scope": "real preinit shell function, mocked UBI tool; not hardware",
+    "results": [
+      {
+        "case": "create on first boot",
+        "pass": true
+      },
+      {
+        "case": "keep existing overlay",
+        "pass": true
+      },
+      {
+        "case": "skip another board",
+        "pass": true
+      },
+      {
+        "case": "skip another overlay choice",
+        "pass": true
+      },
+      {
+        "case": "reject insufficient space",
+        "pass": true
+      },
+      {
+        "case": "reject wrong MTD",
+        "pass": true
+      },
+      {
+        "case": "propagate UBI creation error",
+        "pass": true
+      }
+    ]
+  },
+  "make_defconfig": {
+    "passed": false,
+    "reason": "Execution environment lacks ncurses, rsync, GNU awk; default /tmp unavailable. No FORCE used."
+  },
+  "full_build_completed": false,
+  "snapshot_hardware_tested": false,
+  "old_export_config_redaction": "Boolean/options were falsely redacted; new seed uses current Kconfig defaults, not an exact old config reproduction.",
+  "network_preparation_fix": {
+    "core_url": "https://git.openwrt.org/openwrt/openwrt.git",
+    "feeds_urls": {
+      "packages": "https://git.openwrt.org/feed/packages.git",
+      "luci": "https://git.openwrt.org/project/luci.git",
+      "routing": "https://git.openwrt.org/feed/routing.git",
+      "telephony": "https://git.openwrt.org/feed/telephony.git",
+      "video": "https://git.openwrt.org/feed/video.git"
+    },
+    "refs_endpoint_checked": true,
+    "scope": "All six official smart-HTTP endpoints responded here; connectivity from user WSL still requires retry. Revisions and port code unchanged."
+  },
+  "fstools_type_fix": {
+    "reason": "User build fails with -Werror=discarded-qualifiers: volume_find requires char *, not const char *",
+    "change": "Use char *dataname, matching upstream mount_root.c",
+    "validation": "Original API type failure reproduced and corrected call compiled with native GCC -Wall -Werror against actual pinned volume.h; corrected patch applies without fuzz. Target compilation still required."
+  },
+  "user_build_progress": {
+    "make_defconfig_reported_pass": true,
+    "full_make_reported_pass": true,
+    "revision": "r38602-5fb8f35f60",
+    "final_image_verification": "pending corrected verifier",
+    "verifier_fixes": [
+      "Use upstream installed unsquashfs4 name",
+      "Accept WAN PHY built-in or module; for module require actual .ko and package",
+      "Use Linux-only PATH in launcher scripts to avoid Windows relative PATH entries"
+    ]
+  },
+  "revision": "v0.2 WAN module fix",
+  "wan_fix": {
+    "v01_observed": "firmware request at 2.44s; timeout/probe failure at 64.50s; Generic Clause 45 PHY at 75.05s",
+    "cause": "forced built-in PHY driver requests rootfs firmware before rootfs available",
+    "change": "remove forced CONFIG_MEDIATEK_2P5GE_PHY=y; select standard kmod-phy-mediatek-2p5g; require compiled CONFIG_MEDIATEK_2P5GE_PHY=m and actual module and firmware files",
+    "rebuild_required": true,
+    "new_image_hardware_tested": false
+  }
+}

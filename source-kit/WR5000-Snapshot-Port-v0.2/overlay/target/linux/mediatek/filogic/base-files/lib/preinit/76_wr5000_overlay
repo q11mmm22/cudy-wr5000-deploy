@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# First boot from the official Cudy transition may have no owrt_data volume.
+# Run after UBI attachment but before 80_mount_root. Existing data is retained.
+
+wr5000_overlay_prepare() {
+    local p free leb mtd
+    [ "$(board_name)" = cudy,wr5000-v1 ] || return 0
+    grep -qw fstools_overlay_name=owrt_data /proc/cmdline || return 0
+    [ -r /sys/class/ubi/ubi0/mtd_num ] || return 0
+    mtd=$(cat /sys/class/ubi/ubi0/mtd_num)
+    [ "$(cat "/sys/class/mtd/mtd$mtd/name")" = ubi ] || return 1
+    for p in /sys/class/ubi/ubi0_*; do
+        [ -r "$p/name" ] || continue
+        [ "$(cat "$p/name")" != owrt_data ] || return 0
+    done
+    free=$(cat /sys/class/ubi/ubi0/avail_eraseblocks)
+    leb=$(cat /sys/class/ubi/ubi0/eraseblock_size)
+    case "$free:$leb" in *[!0-9:]*|:*|*:) return 1;; esac
+    if [ "$free" -lt 64 ] || [ "$leb" -le 0 ]; then
+        echo 'WR5000: insufficient space to create owrt_data; leaving existing volumes untouched' >&2
+        return 1
+    fi
+    echo 'WR5000: creating missing owrt_data (64 LEB) for first boot'
+    ubimkvol /dev/ubi0 -N owrt_data -s "$((64 * leb))"
+}
+
+boot_hook_add preinit_main wr5000_overlay_prepare

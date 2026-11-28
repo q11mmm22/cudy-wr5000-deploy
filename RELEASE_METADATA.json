@@ -1,0 +1,19 @@
+{
+  "project_release": "snapshot-v0.2",
+  "binary_filename": "WR5000-snapshot-v0.2-sysupgrade.bin",
+  "binary_sha256": "e2565ffe48b8054bbe7d4870dbe7c138ee40d1e661f63419f668d881ac9d128e",
+  "binary_bytes": 12022043,
+  "wan_phy": "module",
+  "source_commit": "5fb8f35f600bd62eae98e20783343972ecfd96ed",
+  "public_package_files": 64,
+  "collected_locally": true,
+  "external_publication_performed": false,
+  "hardware_evidence": "Owner reports in project conversation; see docs/TEST_STATUS.md",
+  "next_step": "Publish source repository and release assets; replace the two forum URL placeholders",
+  "independent_offline_review": "passed",
+  "repository": "https://github.com/Makmerfy/openwrt-cudy-wr5000",
+  "release_tag": "wr5000-snapshot-v0.2",
+  "planned_release_url": "https://github.com/Makmerfy/openwrt-cudy-wr5000/releases/tag/wr5000-snapshot-v0.2",
+  "binary_in_git": false,
+  "publication_performed": false
+}

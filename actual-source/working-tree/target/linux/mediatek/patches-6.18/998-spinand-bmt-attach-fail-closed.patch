@@ -1,0 +1,15 @@
+Subject: [PATCH] mtd: spinand: stop probe if BMT attachment fails
+
+--- a/drivers/mtd/nand/spi/core.c
++++ b/drivers/mtd/nand/spi/core.c
+@@ -1741,7 +1741,9 @@
+ 	if (ret)
+ 		return ret;
+ 
+-	mtk_bmt_attach(mtd);
++	ret = mtk_bmt_attach(mtd);
++	if (ret)
++		goto err_spinand_cleanup;
+ 	ret = mtd_device_register(mtd, NULL, 0);
+ 	if (ret)
+ 		goto err_spinand_cleanup;

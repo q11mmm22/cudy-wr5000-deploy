@@ -1,0 +1,98 @@
+diff --git a/package/boot/uboot-tools/uboot-envtools/files/mediatek_filogic b/package/boot/uboot-tools/uboot-envtools/files/mediatek_filogic
+index ee36580463..606e343eea 100644
+--- a/package/boot/uboot-tools/uboot-envtools/files/mediatek_filogic
++++ b/package/boot/uboot-tools/uboot-envtools/files/mediatek_filogic
+@@ -22,6 +22,14 @@ ubootenv_add_nor_default() {
+ }
+ 
+ case "$board" in
++cudy,wr5000-v1)
++	. /lib/upgrade/nand.sh
++	envubi="$(nand_find_ubi ubi)"
++	if [ -n "$envubi" ]; then
++		envdev="$(nand_find_volume "$envubi" u-boot-env)"
++		[ -n "$envdev" ] && ubootenv_add_uci_config "/dev/$envdev" "0x0" "0x80000" "0x1f000" "5"
++	fi
++	;;
+ abt,asr3000|\
+ acer,predator-w6x-ubootmod|\
+ asus,rt-ax59u-ubi|\
+diff --git a/target/linux/mediatek/filogic/base-files/etc/board.d/02_network b/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
+index 57b279e3a5..040405f538 100644
+--- a/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
++++ b/target/linux/mediatek/filogic/base-files/etc/board.d/02_network
+@@ -8,6 +8,9 @@ mediatek_setup_interfaces()
+ 	local board="$1"
+ 
+ 	case $board in
++	cudy,wr5000-v1)
++		ucidef_set_interfaces_lan_wan "lan0 lan1 lan2 lan3" wan
++		;;
+ 	abt,asr3000|\
+ 	buffalo,wsr-6000ax8|\
+ 	h3c,magic-nx30-pro|\
+diff --git a/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh b/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh
+index 156523b402..4c4b83901a 100644
+--- a/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh
++++ b/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh
+@@ -159,6 +159,10 @@ platform_do_upgrade() {
+ 	local board=$(board_name)
+ 
+ 	case "$board" in
++	cudy,wr5000-v1)
++		wr152_do_upgrade "$1"
++		return $?
++		;;
+ 	abt,asr3000|\
+ 	acer,predator-w6x-ubootmod|\
+ 	asus,rt-ax59u-ubi|\
+@@ -423,6 +427,10 @@ platform_check_image() {
+ 	[ "$#" -gt 1 ] && return 1
+ 
+ 	case "$board" in
++	cudy,wr5000-v1)
++		wr152_check_image "$1"
++		return $?
++		;;
+ 	abt,asr3000|\
+ 	acer,predator-w6x-ubootmod|\
+ 	asus,rt-ax59u-ubi|\
+@@ -513,6 +521,10 @@ platform_check_image() {
+ 
+ platform_copy_config() {
+ 	case "$(board_name)" in
++	cudy,wr5000-v1)
++		wr152_copy_config
++		return $?
++		;;
+ 	bananapi,bpi-r3|\
+ 	bananapi,bpi-r3-mini|\
+ 	bananapi,bpi-r4|\
+diff --git a/target/linux/mediatek/image/filogic.mk b/target/linux/mediatek/image/filogic.mk
+index 7ec32fd6a6..e09bcc6725 100644
+--- a/target/linux/mediatek/image/filogic.mk
++++ b/target/linux/mediatek/image/filogic.mk
+@@ -4668,3 +4668,23 @@ ifneq ($(CONFIG_TARGET_ROOTFS_INITRAMFS),)
+ endif
+ endef
+ TARGET_DEVICES += zyxel_wx5600-t0-ubootmod
++
++# Community port. Stock bootloader and stock MTD partitions are retained.
++define Device/cudy_wr5000-v1
++  DEVICE_VENDOR := Cudy
++  DEVICE_MODEL := WR5000
++  DEVICE_VARIANT := v1
++  DEVICE_DTS := mt7987a-cudy-wr5000-v1
++  DEVICE_DTS_DIR := ../dts
++  SUPPORTED_DEVICES := cudy,wr5000-v1 cudy,wr5000
++  KERNEL_LOADADDR := 0x40000000
++  BLOCKSIZE := 128k
++  PAGESIZE := 2048
++  KERNEL_IN_UBI := 1
++  UBOOTENV_IN_UBI := 1
++  DEVICE_PACKAGES := mt7987-2p5g-phy-firmware kmod-mt7992-23-firmware -wpad-basic-mbedtls wpad-mbedtls luci-ssl
++  KERNEL := kernel-bin | lzma | fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb
++  IMAGES := sysupgrade.bin
++  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
++endef
++TARGET_DEVICES += cudy_wr5000-v1

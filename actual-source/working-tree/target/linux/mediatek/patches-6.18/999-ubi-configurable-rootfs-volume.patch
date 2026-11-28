@@ -1,0 +1,52 @@
+Subject: [PATCH] ubi: select rootfs or rootfs2 from bootloader command line
+
+--- a/drivers/mtd/ubi/block.c
++++ b/drivers/mtd/ubi/block.c
+@@ -93,6 +93,29 @@
+ static DEFINE_MUTEX(devices_mutex);
+ static int ubiblock_major;
+ 
++/*
++ * Select the UBI rootfs volume using the bootloader's command line.
++ * Preserve the standard OpenWrt behaviour when no parameter is supplied.
++ */
++static const char *ubiblock_rootfs_volume = "rootfs";
++
++static int __init ubiblock_rootfs_volume_setup(char *arg)
++{
++    if (!arg)
++        return 0;
++
++    if (!strcmp(arg, "rootfs"))
++        ubiblock_rootfs_volume = "rootfs";
++    else if (!strcmp(arg, "rootfs2"))
++        ubiblock_rootfs_volume = "rootfs2";
++    else
++        pr_warn("ubiblock: unsupported rootfs volume '%s'\n", arg);
++
++    return 1;
++}
++
++__setup("ubi.rootfs_volume=", ubiblock_rootfs_volume_setup);
++
+ static int __init ubiblock_set_param(const char *val,
+ 				     const struct kernel_param *kp)
+ {
+@@ -433,7 +456,7 @@
+ 		 dev->ubi_num, dev->vol_id, vi->name);
+ 	mutex_unlock(&devices_mutex);
+ 
+-	if (!strcmp(vi->name, "rootfs") &&
++	if (!strcmp(vi->name, ubiblock_rootfs_volume) &&
+ 	    IS_ENABLED(CONFIG_MTD_ROOTFS_ROOT_DEV) &&
+ 	    ROOT_DEV == 0) {
+ 		pr_notice("ubiblock: device ubiblock%d_%d (%s) set to be root filesystem\n",
+@@ -602,7 +625,7 @@
+ 	int ret, is_ubifs;
+ 	struct ubi_volume_desc *desc;
+ 
+-	if (strcmp(vi->name, "rootfs") &&
++	if (strcmp(vi->name, ubiblock_rootfs_volume) &&
+ 	    strcmp(vi->name, "fit"))
+ 		return;
+ 

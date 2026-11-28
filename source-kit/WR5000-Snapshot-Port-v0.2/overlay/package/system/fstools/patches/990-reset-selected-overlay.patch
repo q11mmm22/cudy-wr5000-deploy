@@ -1,0 +1,35 @@
+--- a/factoryreset.c
++++ b/factoryreset.c
+@@ -31,6 +31,7 @@
+ 
+ #include "libfstools/libfstools.h"
+ #include "libfstools/volume.h"
++#include "libfstools/common.h"
+ 
+ static int jffs2_mark(struct volume *v);
+ 
+@@ -103,6 +104,8 @@
+ int main(int argc, char **argv)
+ {
+ 	struct volume *v;
++	char dataparam[64];
++	char *dataname = "rootfs_data";
+ 	int ch, yes = 0, reset = 0, keep = 0;
+ 
+ 	if (!strcmp(basename(argv[0]), "jffs2reset"))
+@@ -136,9 +139,13 @@
+ 		return -1;
+ 	}
+ 
+-	v = volume_find("rootfs_data");
++	if (get_var_from_file("/proc/cmdline", "fstools_overlay_name",
++			      dataparam, sizeof(dataparam)))
++		dataname = dataparam;
++
++	v = volume_find(dataname);
+ 	if (!v) {
+-		ULOG_ERR("MTD partition 'rootfs_data' not found\n");
++		ULOG_ERR("Overlay volume '%s' not found\n", dataname);
+ 		return -1;
+ 	}
+ 
