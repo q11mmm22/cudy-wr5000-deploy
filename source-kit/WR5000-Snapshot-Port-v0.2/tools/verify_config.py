@@ -11,7 +11,8 @@ assert head==lock['openwrt']['commit'],'Wrong core revision'
 config=(tree/'.config').read_text().splitlines()
 for key in ['TARGET_mediatek','TARGET_mediatek_filogic','TARGET_mediatek_filogic_DEVICE_cudy_wr5000-v1',
             'PACKAGE_kmod-mt7996e','PACKAGE_kmod-mt7992-23-firmware','PACKAGE_mt7987-2p5g-phy-firmware',
-            'PACKAGE_kmod-phy-mediatek-2p5g','PACKAGE_wpad-mbedtls','PACKAGE_luci-ssl','PACKAGE_ubi-utils','PACKAGE_uboot-envtools']:
+            'PACKAGE_kmod-phy-mediatek-2p5g','PACKAGE_wpad-mbedtls','PACKAGE_luci-ssl','PACKAGE_ubi-utils','PACKAGE_uboot-envtools',
+            'PACKAGE_tachyon','PACKAGE_tachyon-core']:
     assert 'CONFIG_'+key+'=y' in config,'Missing required package/target: '+key
 for key in ['PACKAGE_kmod-mt7915e','PACKAGE_kmod-mt7981-firmware','PACKAGE_wpad-basic-mbedtls','TARGET_ROOTFS_INITRAMFS']:
     assert 'CONFIG_'+key+'=y' not in config,'Unexpected selection: '+key
