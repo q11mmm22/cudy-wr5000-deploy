@@ -37,6 +37,10 @@ physical reset-button behaviour and other hardware revisions are unvalidated.
 The independent [offline review](OFFLINE_REVIEW.json) is separate from owner
 hardware evidence.
 
+## Build with GitHub Actions
+
+Open **Actions → Build Cudy WR5000 OpenWrt → Run workflow** and select the branch to build. After a successful run, download the **cudy-wr5000-v1-sysupgrade** artifact for the verified sysupgrade BIN, its SHA256 checksum and build metadata. Later runs can reuse downloaded sources. The image is for the installation scenarios described in [docs/INSTALL_RU.md](docs/INSTALL_RU.md).
+
 ## Source and build
 
 - `source-kit/WR5000-Snapshot-Port-v0.2/`: locked OpenWrt/feed revisions,
